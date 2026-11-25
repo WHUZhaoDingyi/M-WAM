@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse on the pad · M-WAM policy replay</title><link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./styles.css?v=dense-3"><link rel="stylesheet" href="./robotwin-lab/view.css?v=review-8">
+</head><body class="rw-standalone"><main><section aria-labelledby="motion-title" class="motion-band section" id="motion"><div class="wrap">
+  <a class="rw-back" href="./#motion">← Back to project</a>
+  <div class="section-head rw-heading">
+    <div><h1 id="motion-title">Place the mouse on the pad.</h1></div>
+  </div>
+  <div id="motion-lab" class="rw-lab" data-ready="false" data-rollout="actual/rollout.json?v=playback-2">
+    <div class="rw-head">
+      <div class="rw-modes" role="group" aria-label="Query density">
+        <button type="button" data-mode="dense" aria-pressed="true">Dense flow</button>
+        <button type="button" data-mode="sparse" aria-pressed="false">Sparse queries</button>
+      </div>
+      <span class="rw-note" data-mode-note hidden></span>
+    </div>
+    <div class="rw-layout">
+      <div class="rw-input">
+        <header><strong>Observation</strong><span data-observation-frame>Input frame 0</span></header>
+        <figure><img data-observation="rgb" src="./robotwin-lab/actual/f000/rgb.webp" width="320" height="240" loading="lazy" alt="RGB input at the selected observation"><figcaption>RGB</figcaption></figure>
+        <figure><img data-observation="depth" src="./robotwin-lab/actual/f000/depth.webp" width="320" height="240" loading="lazy" alt="Depth at the same observation"><figcaption>Depth</figcaption></figure>
+        <figure><img data-observation="segmentation" src="./robotwin-lab/actual/f000/segmentation.webp" width="320" height="240" loading="lazy" alt="Instance labels at the same observation"><figcaption>Segmentation</figcaption></figure>
+      </div>
+      <div class="rw-world">
+        <img class="rw-preview" src="./robotwin-lab/actual/preview.webp?v=trail-15" width="700" height="538" loading="lazy" alt="Third-person preview of the mouse and robot with model flow">
+        <canvas tabindex="0" aria-label="Third-person 3D scene. Drag or use the arrow keys to rotate. Use plus or minus to zoom."></canvas>
+        <div class="rw-overlay"><strong>M-WAM · Unsuccessful run</strong><span data-action>Action 0 / 256</span></div>
+        <div class="rw-tools" role="group" aria-label="View controls"><button type="button" data-zoom-out aria-label="Zoom out">−</button><button type="button" data-zoom-in aria-label="Zoom in">+</button><button type="button" data-overview hidden>Full scene</button><button type="button" data-reset>Reset view</button></div>
+        <p id="lab-status" role="status">Loading interactive 3D…</p>
+      </div>
+    </div>
+    <div class="rw-time"><label class="rw-chapter-select">Observation <select data-chapter-select aria-label="Jump to observation or final state"></select></label><button type="button" data-play aria-label="Play execution">Play</button><input data-time type="range" min="0.0" max="72.27600343292579" step=".01" value="0.0" aria-label="Simulation time"><output data-clock>0.00 s / 72.28 s</output></div>
+    <div class="rw-options">
+      <div class="rw-layers" role="group" aria-label="Visible layers"><button type="button" data-layer="forecast" aria-pressed="true"><i></i>Predicted</button><button type="button" data-layer="executed" aria-pressed="true"><i></i>Executed</button></div>
+    </div>
+  </div>
+</div></section></main><script type="module">import { mountLab } from './robotwin-lab/view.js?v=trail-15';mountLab(document.getElementById('motion-lab'));</script></body></html>

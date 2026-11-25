@@ -1,0 +1,35 @@
+.table-scroll {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.data-table {
+  --table-ink: #211c19;
+  color: var(--table-ink);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table thead th {
+  color: var(--table-ink);
+  background: #fff5db;
+  border-top: 1px solid var(--table-ink);
+  border-bottom: 1px solid var(--table-ink);
+}
+
+.data-table tbody :is(th, td) { border-bottom-color: #efebe6; }
+.data-table tbody tr:last-child > * { border-bottom: 1px solid var(--table-ink); }
+.data-table .ours { color: var(--table-ink); background: #fdf0ee; }
+.data-table .ours th { color: #c00; }
+
+/* Rank the cells using the paper's own bold and underlined values, including ties. */
+.data-table tbody td:has(> strong) { background: #ffe5a0; }
+.data-table tbody td:has(> u) { background: #fff1cc; }
+.data-table u { text-underline-offset: 0.16em; }
+
+.data-table caption {
+  color: #6c6560;
+  background: #fff;
+  border-bottom: 0;
+}

@@ -1,0 +1,34 @@
+.real-tracks-film {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #344b56;
+  border-radius: 10px;
+  color: #e6eff1;
+  background: #13232d;
+}
+.real-tracks-film [hidden] { display: none; }
+.real-tracks-film .tracks-note:empty { display: none; }
+.real-tracks-film .tracks-recording {
+  margin-inline-start: auto;
+  color: #dae6e7;
+  font: 14px/1.4 var(--sans, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.real-tracks-film video { display: block; width: 100%; height: auto; }
+.real-tracks-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 12px 16px;
+  border-top: 1px solid #405762;
+  font: 14px/1.5 var(--sans);
+}
+.real-tracks-film .demo-key { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: inherit; font-size: inherit; white-space: normal; }
+.real-tracks-film .demo-key span::before { flex-shrink: 0; }
+@media (min-width: 701px) {
+  .real-tracks-film figcaption { display: none; }
+}
+.real-tracks-film noscript a { color: inherit; }

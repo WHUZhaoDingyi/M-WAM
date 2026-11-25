@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f8f6f0" name="theme-color"/>
+<meta content="M-WAM: Motion-Centric World Action Model. Dense 3D motion supervision for robot action learning." name="description"/>
+<meta content="M-WAM: Motion-Centric World Action Model" property="og:title"/>
+<meta content="Dense 3D motion supervision for robot action learning." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://whuzhaodingyi.github.io/M-WAM/media/stack-bowls-full-sequence.jpg?v=rgb-17" property="og:image"/>
+<title>M-WAM: Motion-Centric World Action Model</title>
+<link href="./favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="styles.css?v=review-8" rel="stylesheet"/>
+<script defer src="ui.js?v=rgb-17"></script>
+<link rel="stylesheet" href="./robotwin-lab/view.css?v=review-8">
+<link href="https://whuzhaodingyi.github.io/M-WAM/" rel="canonical"/><meta content="https://whuzhaodingyi.github.io/M-WAM/" property="og:url"/>
+<link rel="stylesheet" href="./editorial.css?v=1">
+<link rel="stylesheet" href="./real-tracks/player.css?v=5">
+<script defer src="./real-tracks/player.js?v=5"></script>
+<link rel="stylesheet" href="./tables.css?v=1">
+<link rel="stylesheet" href="./citation.css?v=1">
+<script defer src="./citation.js?v=1"></script>
+<link rel="stylesheet" href="./opening/opening.css?v=review-8">
+<script defer src="./opening/opening.js?v=handover-6"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+<symbol id="i-external" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 4H4v16h16v-6"></path></symbol>
+<symbol id="i-expand" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6M4 20l6-6"></path></symbol>
+<symbol id="i-paper" viewbox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5ZM14 3v5h5M8 12h8M8 16h6"></path></symbol>
+<symbol id="i-code" viewbox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"></path></symbol>
+<symbol id="i-play" viewbox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"></path></symbol>
+<symbol id="i-model" viewbox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"></path></symbol>
+</defs></svg>
+<header class="site-header"><div class="header-inner wrap">
+<a aria-label="M-WAM home" class="wordmark" href="#top"><svg aria-hidden="true" class="brand-mark" viewbox="0 0 32 32"><path d="M4 25 11 7l5 13L22 7l6 18"></path><circle cx="4" cy="25" r="2"></circle><circle cx="28" cy="25" r="2"></circle></svg>M-WAM</a>
+<button class="contents-toggle" id="contents-toggle" aria-controls="section-navigation" aria-expanded="false" hidden type="button">Contents <span aria-hidden="true"></span></button>
+<nav aria-label="Main navigation" class="header-nav" id="section-navigation">
+<a href="#overview">Abstract</a><a href="#motion">3D viewer</a><a href="#real-robot-tracks">Real footage</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real-world">Robot results</a><a href="#citation">Citation</a>
+</nav>
+</div></header>
+<main id="main">
+<section class="opening" id="top" data-language="en" aria-label="M-WAM interactive opening">
+  <div class="opening-hero">
+  <div class="opening-stage" id="opening-stage" tabindex="0" role="group" aria-label="Bilingual illustration. Move or tap to reveal the translation, or use the arrow keys.">
+    <div class="opening-sheet opening-light">
+      <div class="opening-grid">
+        <img class="opening-art" src="./opening/flow-dense-1-light.webp" alt="RoboTwin block handover. Dense motion from one M-WAM sample on both arms, the block and the target pad. Four pink dashed paths show measured execution." width="1000" height="649" fetchpriority="high" draggable="false">
+        <div class="opening-copy">
+          <p class="opening-kicker">RoboTwin · Block handover<br>Solid · predicted &nbsp; / &nbsp; Dashed · executed</p>
+          <p class="opening-question"><span>When a robot moves,</span><span>where will each <em>point</em> go?</span></p>
+          <p class="opening-answer">M-WAM predicts 3D motion during training and generates robot actions directly at deployment.</p>
+        </div>
+      </div>
+    </div>
+    <div class="opening-sheet opening-dark" lang="zh-CN" aria-hidden="true">
+      <div class="opening-grid">
+        <img class="opening-art" src="./opening/flow-dense-1-dark.webp" alt="RoboTwin 双臂交接方块。当前采样显示双臂、方块和目标垫的稠密预测。四条粉色虚线是同一点的仿真执行轨迹。" width="1000" height="649" draggable="false">
+        <div class="opening-copy">
+          <p class="opening-kicker">RoboTwin · 双臂交接方块<br>实线 · 模型预测 &nbsp; / &nbsp; 虚线 · 仿真执行</p>
+          <p class="opening-question"><span>当机器人移动时，</span><span>每一个<em>点</em>会去往何处？</span></p>
+          <p class="opening-answer">M-WAM 在训练时预测三维运动，部署时直接生成机器人动作。</p>
+        </div>
+      </div>
+    </div>
+    <span class="opening-handle" aria-hidden="true"></span>
+  </div>
+  <div class="opening-tools">
+    <button type="button" id="opening-language" aria-pressed="false" aria-label="Show the full Chinese translation" hidden>中文 / EN</button>
+    <a class="opening-explore" href="#paper-title">Explore M-WAM <span aria-hidden="true">↓</span></a>
+  </div>
+  </div>
+</section>
+<section aria-labelledby="paper-title" class="hero" id="paper"><div class="wrap">
+<h1 class="hero-title" id="paper-title"><span class="hero-acronym">M-WAM</span> <span class="hero-full-title"><em>Motion-Centric</em> <span>World Action Model</span></span></h1>
+<div class="hero-meta">
+<div aria-label="Authors" class="authors"><span>Guangyang Wu</span><span>Dingyi Zhao</span><span>Xiaohong Liu</span><span>Xiufeng Song</span><span>Qi Li</span><span>Qiuhong Shen</span><span>Guangzhao Li</span><span>Yueming Lyu</span><span>Guangtao Zhai</span><span>Xinchao Wang</span></div>
+<div aria-label="Paper resources" class="resource-buttons">
+  <a aria-label="Read the M-WAM paper on OpenReview" class="button button-primary" href="https://openreview.net/forum?id=trkUmQKK4W" rel="noopener noreferrer" target="_blank">Paper <span aria-hidden="true">↗</span></a>
+  <a class="button" href="https://github.com/WHUZhaoDingyi/M-WAM" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+  <a class="button" href="#citation">BibTeX <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<div id="hero-media">
+  <h2 class="hero-film-title">Stack two bowls</h2>
+<figure class="hero-film" id="hero-film">
+  <div class="film-flowbar" id="film-density">
+    <div class="film-mode-buttons" role="group" aria-label="Video query density">
+      <button type="button" data-film-density="dense" aria-pressed="true">Dense flow</button>
+      <button type="button" data-film-density="sparse" aria-pressed="false">Sparse queries</button>
+    </div><label class="film-samples" hidden>Samples per point <select data-film-samples aria-label="Prediction samples per query"><option value="1">1</option><option value="100">100</option></select></label>
+    <span id="film-mode-note" hidden>8 points sampled from the dense flow.</span>
+    <div class="demo-actions">
+      <a data-open-film href="./media/stack-bowls-dense-flow.mp4?v=rgb-17"><svg aria-hidden="true" class="icon"><use href="#i-expand"></use></svg>Expand</a>
+      <button aria-label="Play video" class="film-toggle" id="hero-toggle" type="button"><span aria-hidden="true" class="toggle-symbol">▶</span><span class="toggle-label sr-only">Play</span></button>
+    </div>
+  </div>
+  <video aria-label="Independent RoboTwin stacking clips with RGB, depth and segmentation, model forecasts and recorded M-WAM actions" id="hero-video" muted playsinline poster="./media/stack-bowls-dense-flow.jpg?v=rgb-17" data-mobile-poster="./media/stack-bowls-dense-flow-mobile.jpg?v=rgb-17" preload="none">
+    <source media="(max-width: 700px)" src="./media/stack-bowls-dense-flow-mobile.mp4?v=rgb-17" type="video/mp4">
+    <source src="./media/stack-bowls-dense-flow.mp4?v=rgb-17" type="video/mp4">
+  </video>
+  <figcaption class="demo-caption">
+    <span class="demo-key" aria-label="Trajectory legend"><span class="bowl">Bowls</span><span class="arm">Arms</span><span class="executed">Executed</span></span>
+  </figcaption>
+  <p class="media-error" hidden id="hero-error">The film could not load. Reload to try again.</p>
+</figure>
+<details class="film-source"><summary>How to read the film</summary><p>Each clip starts independently from an observation in the <a href="./media/expert-stacking.mp4">expert demonstration</a>. M-WAM predicts 3D motion and samples actions from that observation. Pink dashes trace the same surface points as the simulator executes those actions. Choose 100 samples to compare possible futures from one observation.</p></details>
+</div>
+</div></section>
+<section aria-labelledby="overview-title" class="section" id="overview"><div class="wrap">
+<div class="abstract-grid" data-reveal=""><div><h2 id="overview-title">Abstract</h2></div><div class="abstract-body" data-content-id="abstract"><p>World-action models learn robot control alongside future prediction, but their predictive objectives commonly emphasize visual appearance. We investigate dense 3D scene motion as a supervision target for action learning. We introduce M-WAM, which predicts pixel-aligned 3D point trajectories organized into image-like motion maps. A pretrained image-generation backbone models these trajectories, while motion and action objectives jointly optimize the scene features used by the policy. In training, we reconstruct dense trajectories on demand from the per-frame simulator geometry. This avoids precomputing every frame pair and reduces export and storage costs from quadratic to linear in episode length. At deployment, the policy generates actions directly without predicting future motion. In RoboTwin ablations, 3D motion improves success by 10.9 percentage points over last-frame RGB prediction and 6.9 points over 2D motion. M-WAM's mean success rate on LIBERO-Plus is 1.7 points higher than ImageWAM's. Across three real-robot tasks, it achieves twice the mean success rate of LingBot-VA. These results support explicit 3D motion prediction as an effective training objective for manipulation policies. All code and data will be publicly released.</p></div></div>
+<div class="contributions"><article data-content-id="contribution-1" data-reveal="" style="--reveal-delay:0ms"><span class="contribution-index">01</span><h3>Motion-centric world–action modeling.</h3><p>We introduce M-WAM, which represents future scene change as pixel-aligned, source-frame 3D point trajectories. Motion prediction shapes the scene representation used for action generation without requiring generated motion at inference.</p></article><article data-content-id="contribution-2" data-reveal="" style="--reveal-delay:70ms"><span class="contribution-index">02</span><h3>On-demand 3D motion supervision.</h3><p>We store geometry once per simulator frame and reconstruct the point trajectories needed for training. Export and storage grow linearly with episode length.</p></article><article data-content-id="contribution-3" data-reveal="" style="--reveal-delay:140ms"><span class="contribution-index">03</span><h3>Extensive validation.</h3><p>In RoboTwin ablations, 3D motion improves success by 10.9 percentage points over last-frame RGB and 6.9 over 2D motion. M-WAM also exceeds ImageWAM's mean success on LIBERO-Plus and doubles LingBot-VA's across three real-robot tasks.</p></article></div>
+<div id="overview-figure"><figure class="paper-figure concept-figure" data-content-id="figure-intro" data-reveal="">
+<a aria-label="Enlarge From appearance prediction to 3D motion supervision" class="figure-open" data-figure="./paper/intro.png" data-title="From appearance prediction to 3D motion supervision" href="./paper/intro.pdf">
+<img alt="Overview figure from the manuscript comparing predictive objectives, success, latency, and illustrative object and gripper trajectories." height="508" loading="lazy" src="./paper/intro.webp" width="1600"/><span class="expand">View figure <svg aria-hidden="true" class="icon"><use href="#i-expand"></use></svg></span></a><figcaption><strong>From appearance prediction to 3D motion supervision.</strong> (a) Future-image prediction in appearance-based WAMs. (b,c) Mean RoboTwin 2.0 success and model forward-pass latency for Fast-WAM (<a data-paper-cite="fastwam" href="https://arxiv.org/abs/2603.16666">Yuan et al., 2026</a>), ImageWAM (<a data-paper-cite="imagewam" href="https://arxiv.org/abs/2606.19531">Zhang et al., 2026</a>), and M-WAM (Tables <a data-paper-ref="tab:exp-main" href="#simulation">1</a> and <a data-paper-ref="tab:exp-efficiency" href="#efficiency">7</a>). (d) Illustration of object (orange) and gripper (teal) trajectories through approach, obstacle avoidance, placement, and retreat.</figcaption></figure></div>
+</div></section>
+<section aria-labelledby="motion-title" class="motion-band section" id="motion"><div class="wrap">
+  <div class="section-head rw-heading">
+    <div><p class="section-kicker">RoboTwin · Interactive 3D</p><h2 id="motion-title">Place the mouse on the pad.</h2></div>
+  </div>
+  <div id="motion-lab" class="rw-lab" data-ready="false" data-rollout="episode/rollout.json?v=playback-2">
+    <div class="rw-head">
+      <div class="rw-modes" role="group" aria-label="Query density">
+        <button type="button" data-mode="dense" aria-pressed="true">Dense flow</button>
+        <button type="button" data-mode="sparse" aria-pressed="false">Sparse queries</button>
+      </div>
+      <span class="rw-note" data-mode-note hidden></span>
+    </div>
+    <div class="rw-layout">
+      <div class="rw-input">
+        <header><strong>Observation</strong><span data-observation-frame>Input frame 0</span></header>
+        <figure><img data-observation="rgb" src="./robotwin-lab/episode/f000/rgb.webp" width="320" height="240" loading="lazy" alt="RGB input at the selected observation"><figcaption>RGB</figcaption></figure>
+        <figure><img data-observation="depth" src="./robotwin-lab/episode/f000/depth.webp" width="320" height="240" loading="lazy" alt="Depth at the same observation"><figcaption>Depth</figcaption></figure>
+        <figure><img data-observation="segmentation" src="./robotwin-lab/episode/f000/segmentation.webp" width="320" height="240" loading="lazy" alt="Instance labels at the same observation"><figcaption>Segmentation</figcaption></figure>
+      </div>
+      <div class="rw-world">
+        <img class="rw-preview" src="./robotwin-lab/episode/preview.webp?v=trail-15" width="700" height="538" loading="lazy" alt="Third-person preview of the mouse and robot with model flow">
+        <canvas tabindex="0" aria-label="Third-person 3D scene. Drag or use the arrow keys to rotate. Use plus or minus to zoom."></canvas>
+        <div class="rw-overlay"><span data-action>Action 0 / 137</span><span class="rw-outcome" data-outcome role="status" hidden></span></div>
+        <div class="rw-tools" role="group" aria-label="View controls"><button type="button" data-zoom-out aria-label="Zoom out">−</button><button type="button" data-zoom-in aria-label="Zoom in">+</button><button type="button" data-overview hidden>Full scene</button><button type="button" data-reset>Reset view</button></div>
+        <p id="lab-status" role="status">Loading interactive 3D…</p>
+      </div>
+    </div>
+    <div class="rw-time"><label class="rw-chapter-select">Observation <select data-chapter-select aria-label="Jump to observation or final state"></select></label><button type="button" data-play aria-label="Play execution">Play</button><input data-time type="range" min="0.0" max="45.74400217272341" step=".01" value="0.0" aria-label="Simulation time"><output data-clock>0.00 s / 45.74 s</output></div>
+    <div class="rw-options">
+      <div class="rw-layers" role="group" aria-label="Visible layers"><button type="button" data-layer="forecast" aria-pressed="true"><i></i>M-WAM prediction</button><button type="button" data-layer="executed" aria-pressed="true"><i></i>Expert path</button></div>
+    </div>
+  </div>
+</div></section>
+<section class="section" id="real-robot-tracks" aria-labelledby="real-tracks-title"><div class="wrap">
+  <div class="section-head">
+    <div><p class="section-kicker">Real robot</p><h2 id="real-tracks-title">Bag packing</h2></div>
+    <p>Solid paths simulate a forecast using pixel tracks from this RGB-D recording. Pink dashes follow the visible points during execution.</p>
+  </div>
+  <figure class="real-tracks-film">
+    <div class="film-flowbar">
+      <div class="film-mode-buttons" role="group" aria-label="Real-robot trajectory density" hidden>
+        <button type="button" data-tracks-mode="dense" aria-pressed="true">Dense flow</button>
+        <button type="button" data-tracks-mode="sparse" aria-pressed="false">Sparse queries</button>
+      </div>
+      <span class="tracks-note" aria-live="polite"></span>
+      <a class="tracks-recording" href="./real-tracks/bag-packing.mp4" target="_blank" rel="noopener">Original camera clip ↗</a>
+    </div>
+    <video data-tracks-view="dense" width="1440" height="720" controls muted playsinline preload="none" poster="./real-tracks/dense.webp?v=flow-14" src="./real-tracks/dense.mp4?v=flow-14" aria-label="Recorded 3D paths shown before the red can and gripper move, followed by their execution in pink"></video>
+    <video data-tracks-view="sparse" width="1440" height="720" controls muted playsinline preload="none" poster="./real-tracks/sparse.webp?v=flow-14" src="./real-tracks/sparse.mp4?v=flow-14" aria-label="The same preview and execution for sampled points on the red can and gripper" hidden></video>
+    <figcaption>
+      <span class="demo-key" aria-label="Trajectory legend"><span class="bowl">Red can</span><span class="arm">Wrist and gripper</span><span class="executed">Executed path</span></span>
+    </figcaption>
+    <noscript><p><a href="./real-tracks/sparse.mp4?v=flow-14">Watch sampled paths from the same recording</a></p></noscript>
+  </figure>
+</div></section>
+<section aria-labelledby="method-title" class="method-section section" id="method"><div class="wrap">
+<header class="architecture-heading">
+  <div><h2 id="method-title">M-WAM architecture</h2></div>
+  <a class="architecture-source" href="./paper/method.pdf" target="_blank" rel="noopener noreferrer">Original PDF <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+</header>
+<figure class="architecture-figure">
+  <a class="architecture-plate" href="./paper/method.pdf" data-figure="./diagram/architecture.svg" data-title="Figure 2 · M-WAM architecture" aria-label="Enlarge Figure 2, M-WAM architecture">
+    <img src="./diagram/architecture.svg" width="1192" height="458" loading="lazy" decoding="async" alt="Figure 2. RGB, XYZ, segmentation, language and robot state provide context. PixelDiT predicts 3D point displacements. ActionDiT reads context and action tokens to predict a trajectory for each control dimension.">
+    <span class="architecture-enlarge"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg> Enlarge figure</span>
+  </a>
+  <figcaption class="architecture-caption">
+    <span class="architecture-number">Fig. 2</span>
+    <p id="training"><strong>During training.</strong> PixelDiT learns to predict 3D point trajectories. ActionDiT learns action sequences from demonstrations. Both objectives train the shared scene features.</p>
+    <p id="inference"><strong>At deployment.</strong> ActionDiT generates the next action sequence directly from the current scene, instruction and robot state.</p>
+  </figcaption>
+</figure>
+</div></section>
+<section aria-labelledby="results-title" class="results-section section" id="results"><div class="wrap">
+<div class="section-head" data-reveal=""><div><p class="section-kicker">RoboTwin · LIBERO · LIBERO-Plus</p><h2 id="results-title">Simulation results</h2></div><p>Simulation benchmarks, predictive-target ablations, motion diagnostics, and inference cost.</p></div>
+<div class="result-metrics" data-reveal=""><div class="result-metric"><span class="metric-name">3D vs. last-frame RGB</span><strong>+10.9<span>pp</span></strong><p>RoboTwin · controlled target ablation</p></div><div class="result-metric"><span class="metric-name">LIBERO-PLUS</span><strong>84.6<span>%</span></strong><p>+1.7 pp over ImageWAM</p></div><div class="result-metric"><span class="metric-name">REAL-WORLD ARX5</span><strong>46.7<span>%</span></strong><p>vs. 23.3% for LingBot-VA</p></div></div>
+<div aria-label="Experimental results" class="results-tabs" id="results-tabs" role="tablist">
+<button aria-controls="simulation" aria-selected="true" id="tab-simulation" role="tab" type="button">Benchmarks</button><button aria-controls="predictive-targets" aria-selected="false" id="tab-predictive-targets" role="tab" tabindex="-1" type="button">Supervision</button><button aria-controls="alignment" aria-selected="false" id="tab-alignment" role="tab" tabindex="-1" type="button">Motion alignment</button><button aria-controls="efficiency" aria-selected="false" id="tab-efficiency" role="tab" tabindex="-1" type="button">Efficiency</button>
+</div>
+<div aria-labelledby="tab-simulation" id="simulation" role="tabpanel" tabindex="0"><div class="subtable"><div class="results-subhead"><h3>RoboTwin 2.0</h3><span>SUCCESS RATE (%) ↑</span></div><div aria-label="RoboTwin 2.0 results" class="table-scroll" role="region" tabindex="0"><table class="data-table" data-paper-table="simulation"><caption class="sr-only">RoboTwin 2.0 — success rate (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">Clean</th><th scope="col">Rand.</th><th scope="col">Avg.</th></tr></thead><tbody><tr data-method="Fast-WAM"><th scope="row">Fast-WAM</th><td data-col="robotwin_clean">91.88</td><td data-col="robotwin_randomized"><u>91.78</u></td><td data-col="robotwin_average">91.83</td></tr><tr data-method="Motus"><th scope="row">Motus</th><td data-col="robotwin_clean">88.66</td><td data-col="robotwin_randomized">87.02</td><td data-col="robotwin_average">87.84</td></tr><tr data-method="LingBot-VA"><th scope="row">LingBot-VA</th><td data-col="robotwin_clean">92.90</td><td data-col="robotwin_randomized">91.50</td><td data-col="robotwin_average">92.20</td></tr><tr data-method="ImageWAM"><th scope="row">ImageWAM</th><td data-col="robotwin_clean"><u>93.20</u></td><td data-col="robotwin_randomized"><strong>93.56</strong></td><td data-col="robotwin_average"><strong>93.38</strong></td></tr><tr class="ours" data-method="M-WAM (ours)"><th scope="row">M-WAM (ours)</th><td data-col="robotwin_clean"><strong>94.90</strong></td><td data-col="robotwin_randomized">91.30</td><td data-col="robotwin_average"><u>93.10</u></td></tr></tbody></table></div></div><div class="subtable"><div class="results-subhead"><h3>LIBERO</h3><span>SUCCESS RATE (%) ↑</span></div><div aria-label="LIBERO results" class="table-scroll" role="region" tabindex="0"><table class="data-table" data-paper-table="simulation"><caption class="sr-only">LIBERO — success rate (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">Spa.</th><th scope="col">Obj.</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col">Avg.</th></tr></thead><tbody><tr data-method="Fast-WAM"><th scope="row">Fast-WAM</th><td data-col="libero_spatial"><u>98.2</u></td><td data-col="libero_object"><strong>100.0</strong></td><td data-col="libero_goal">97.0</td><td data-col="libero_long">95.2</td><td data-col="libero_average">97.6</td></tr><tr data-method="Motus"><th scope="row">Motus</th><td data-col="libero_spatial">96.8</td><td data-col="libero_object"><u>99.8</u></td><td data-col="libero_goal">96.6</td><td data-col="libero_long">97.6</td><td data-col="libero_average">97.7</td></tr><tr data-method="LingBot-VA"><th scope="row">LingBot-VA</th><td data-col="libero_spatial"><strong>98.5</strong></td><td data-col="libero_object">99.6</td><td data-col="libero_goal">97.2</td><td data-col="libero_long"><strong>98.5</strong></td><td data-col="libero_average"><strong>98.5</strong></td></tr><tr data-method="ImageWAM"><th scope="row">ImageWAM</th><td data-col="libero_spatial">97.2</td><td data-col="libero_object">99.2</td><td data-col="libero_goal"><strong>98.8</strong></td><td data-col="libero_long"><u>98.4</u></td><td data-col="libero_average"><u>98.4</u></td></tr><tr class="ours" data-method="M-WAM (ours)"><th scope="row">M-WAM (ours)</th><td data-col="libero_spatial">97.8</td><td data-col="libero_object">99.0</td><td data-col="libero_goal"><u>97.9</u></td><td data-col="libero_long"><strong>98.5</strong></td><td data-col="libero_average">98.3</td></tr></tbody></table></div></div><div class="subtable"><div class="results-subhead"><h3>LIBERO-Plus</h3><span>SUCCESS RATE (%) ↑</span></div><div aria-label="LIBERO-Plus results" class="table-scroll" role="region" tabindex="0"><table class="data-table" data-paper-table="simulation"><caption class="sr-only">LIBERO-Plus — success rate (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">Cam.</th><th scope="col">Robot</th><th scope="col">Lang.</th><th scope="col">Light</th><th scope="col">Bkg.</th><th scope="col">Noise</th><th scope="col">Layout</th><th scope="col">Avg.</th></tr></thead><tbody><tr data-method="Fast-WAM"><th scope="row">Fast-WAM</th><td data-col="libero_plus_camera">16.4</td><td data-col="libero_plus_robot">44.5</td><td data-col="libero_plus_language">68.9</td><td data-col="libero_plus_light">78.2</td><td data-col="libero_plus_background">53.7</td><td data-col="libero_plus_noise">37.7</td><td data-col="libero_plus_layout">60.7</td><td data-col="libero_plus_average">51.4</td></tr><tr data-method="Motus"><th scope="row">Motus</th><td data-col="libero_plus_camera">-</td><td data-col="libero_plus_robot">-</td><td data-col="libero_plus_language">-</td><td data-col="libero_plus_light">-</td><td data-col="libero_plus_background">-</td><td data-col="libero_plus_noise">-</td><td data-col="libero_plus_layout">-</td><td data-col="libero_plus_average">-</td></tr><tr data-method="LingBot-VA"><th scope="row">LingBot-VA</th><td data-col="libero_plus_camera">13.8</td><td data-col="libero_plus_robot">35.7</td><td data-col="libero_plus_language">24.1</td><td data-col="libero_plus_light">28.6</td><td data-col="libero_plus_background">20.7</td><td data-col="libero_plus_noise">21.4</td><td data-col="libero_plus_layout">13.8</td><td data-col="libero_plus_average">22.6</td></tr><tr data-method="ImageWAM"><th scope="row">ImageWAM</th><td data-col="libero_plus_camera"><u>80.8</u></td><td data-col="libero_plus_robot"><u>50.3</u></td><td data-col="libero_plus_language"><u>91.4</u></td><td data-col="libero_plus_light"><strong>98.1</strong></td><td data-col="libero_plus_background"><u>85.5</u></td><td data-col="libero_plus_noise"><strong>93.8</strong></td><td data-col="libero_plus_layout"><u>80.5</u></td><td data-col="libero_plus_average"><u>82.9</u></td></tr><tr class="ours" data-method="M-WAM (ours)"><th scope="row">M-WAM (ours)</th><td data-col="libero_plus_camera"><strong>81.0</strong></td><td data-col="libero_plus_robot"><strong>59.9</strong></td><td data-col="libero_plus_language"><strong>93.8</strong></td><td data-col="libero_plus_light"><u>94.3</u></td><td data-col="libero_plus_background"><strong>89.9</strong></td><td data-col="libero_plus_noise"><u>90.2</u></td><td data-col="libero_plus_layout"><strong>83.0</strong></td><td data-col="libero_plus_average"><strong>84.6</strong></td></tr></tbody></table></div></div><p class="source-note">Success on simulation benchmarks (%, ↑). Best and second-best results are bold and underlined; shaded rows denote our method. “-” denotes unavailable results.</p><p class="panel-note evaluation-protocol">RoboTwin evaluation: 50 tasks × 100 episodes × Clean/Randomized conditions, for 10,000 test episodes per variant, including the target ablation. LIBERO-Plus tests the same trained policies under seven perturbation categories.</p><details class="protocol-details">
+<summary>Training data and comparison settings</summary>
+<p>M-WAM uses 20,000 RoboTwin demonstrations: 200 per task in each condition. ImageWAM reports 2,500 Clean and 25,000 Randomized demonstrations. Its LIBERO-Plus scores use the FLUX.2 4B variant. Reported benchmark averages are unweighted means of the displayed component scores.</p>
+</details></div>
+<div aria-labelledby="tab-predictive-targets" hidden="" id="predictive-targets" role="tabpanel" tabindex="0">
+<div class="results-subhead"><h3>What should the model predict?</h3><span>ROBOTWIN / CONTROLLED ABLATION</span></div>
+<div class="ablation-layout"><div aria-label="RoboTwin success rate: last-frame RGB 82.17 percent, 2D motion 86.22 percent, 3D motion 93.10 percent." class="ablation-chart" role="img"><div class="bar-item"><div><span>Last-frame RGB</span><strong>82.17%</strong></div><div class="bar-track"><span style="--value:82.17%"></span></div></div><div class="bar-item"><div><span>2D motion</span><strong>86.22%</strong></div><div class="bar-track"><span style="--value:86.22%"></span></div></div><div class="bar-item ours"><div><span>3D motion (ours)</span><strong>93.10%</strong></div><div class="bar-track"><span style="--value:93.10%"></span></div></div><div class="bar-scale"><span>0%</span><span>Success rate</span><span>100%</span></div></div><div class="ablation-copy"><div class="detail-note" data-content-id="predictive_target_protocol"><p>We isolate the predictive target by keeping the input modalities, model, and training setup fixed and comparing last-frame RGB, 2D motion, and 3D motion (Table <a data-paper-ref="tab:exp-representation" href="#predictive-targets">3</a>).</p></div><div aria-label="predictive_targets results" class="table-scroll" role="region" tabindex="0"><table class="data-table" data-paper-table="predictive_targets"><caption><strong>Predictive targets.</strong></caption><thead><tr><th scope="col">Method</th><th scope="col">Success Rate (%) ↑</th><th scope="col">MAD (px) ↓</th></tr></thead><tbody><tr data-method="Last-frame RGB"><th scope="row">Last-frame RGB</th><td data-col="success_rate">82.17</td><td data-col="mad">4.23 ± 0.89</td></tr><tr data-method="2D motion"><th scope="row">2D motion</th><td data-col="success_rate"><u>86.22</u></td><td data-col="mad"><u>2.42</u> ± 0.41</td></tr><tr class="ours" data-method="3D motion (ours)"><th scope="row">3D motion (ours)</th><td data-col="success_rate"><strong>93.10</strong></td><td data-col="mad"><strong>1.15</strong> ± 0.07</td></tr></tbody></table></div></div></div>
+</div>
+<div aria-labelledby="tab-alignment" hidden="" id="alignment" role="tabpanel" tabindex="0"><div id="motion-alignment"><div class="results-subhead"><h3>Predicted and executed motion</h3><span>MEAN ± STANDARD DEVIATION</span></div><div aria-label="alignment results" class="table-scroll" role="region" tabindex="0"><table class="data-table" data-paper-table="alignment"><caption><strong>Predicted and executed motion.</strong> Avg. δ (%); EPE and MAD (px), mean ± SD.</caption><thead><tr><th scope="col">Method</th><th scope="col">Prediction · Avg. δ (%) ↑</th><th scope="col">Prediction · EPE (px) ↓</th><th scope="col">Alignment · Avg. δ (%) ↑</th><th scope="col">Alignment · MAD (px) ↓</th></tr></thead><tbody><tr data-method="Fast-WAM"><th scope="row">Fast-WAM</th><td data-col="prediction_avg_delta">91.26 ± 0.27</td><td data-col="prediction_epe"><u>1.48</u> ± 0.04</td><td data-col="alignment_avg_delta"><strong>91.66</strong> ± 0.35</td><td data-col="alignment_mad"><u>1.26</u> ± 0.06</td></tr><tr data-method="Motus"><th scope="row">Motus</th><td data-col="prediction_avg_delta"><u>91.55</u> ± 0.21</td><td data-col="prediction_epe">1.67 ± 0.11</td><td data-col="alignment_avg_delta">90.65 ± 0.26</td><td data-col="alignment_mad">1.32 ± 0.06</td></tr><tr data-method="LingBot-VA"><th scope="row">LingBot-VA</th><td data-col="prediction_avg_delta">89.26 ± 0.33</td><td data-col="prediction_epe">3.85 ± 0.09</td><td data-col="alignment_avg_delta">88.19 ± 0.64</td><td data-col="alignment_mad">5.32 ± 0.55</td></tr><tr data-method="ImageWAM"><th scope="row">ImageWAM</th><td data-col="prediction_avg_delta">N/A</td><td data-col="prediction_epe">3.51 ± 0.06</td><td data-col="alignment_avg_delta">N/A</td><td data-col="alignment_mad">1.76 ± 0.07</td></tr><tr class="ours" data-method="M-WAM"><th scope="row">M-WAM</th><td data-col="prediction_avg_delta"><strong>93.06</strong> ± 0.20</td><td data-col="prediction_epe"><strong>1.01</strong> ± 0.02</td><td data-col="alignment_avg_delta"><u>91.64</u> ± 0.30</td><td data-col="alignment_mad"><strong>1.15</strong> ± 0.07</td></tr></tbody></table></div><div class="detail-note" data-content-id="alignment_inference_boundary"><p>For policies deployed without future prediction, we enable the predictive branch for this diagnostic while retaining the same action output.</p></div></div><p class="panel-note metric-definitions">Avg. δ measures tracking accuracy over error thresholds and future frames. EPE compares predicted endpoints with demonstration endpoints; MAD compares them with endpoints reached by executing the action chunk. Both distances are in image-plane pixels. ± denotes sampling standard deviation for a fixed model. ImageWAM predicts an endpoint frame, so full-horizon Avg. δ is unavailable.</p></div>
+<div aria-labelledby="tab-efficiency" hidden="" id="efficiency" role="tabpanel" tabindex="0"><div class="results-subhead"><h3>Inference cost</h3><span>NVIDIA RTX 4090 / PREPARED INPUTS</span></div><div aria-label="efficiency results" class="table-scroll" role="region" tabindex="0"><table class="data-table" data-paper-table="efficiency"><caption><strong>Inference cost.</strong></caption><thead><tr><th scope="col">Method</th><th scope="col">GFLOPs ↓</th><th scope="col">ms ↓</th><th scope="col">GB ↓</th></tr></thead><tbody><tr data-method="Fast-WAM"><th scope="row">Fast-WAM</th><td data-col="gflops"><u>2849.30</u></td><td data-col="latency_ms">238.00</td><td data-col="peak_memory_gb">13.66</td></tr><tr data-method="ImageWAM"><th scope="row">ImageWAM</th><td data-col="gflops">4838.24</td><td data-col="latency_ms"><u>133.96</u></td><td data-col="peak_memory_gb"><u>10.13</u></td></tr><tr class="ours" data-method="M-WAM"><th scope="row">M-WAM</th><td data-col="gflops"><strong>673.84</strong></td><td data-col="latency_ms"><strong>81.39</strong></td><td data-col="peak_memory_gb"><strong>3.54</strong></td></tr></tbody></table></div><div class="detail-note" data-content-id="efficiency_protocol"><p>We measure model forward-pass costs on RoboTwin inputs using an NVIDIA RTX 4090. Latency covers the model computation needed to produce an action chunk from prepared inputs; observation preprocessing is outside the timed region. M-WAM has the lowest compute cost, latency, and peak memory among the methods in Table <a data-paper-ref="tab:exp-efficiency" href="#efficiency">7</a>. Its forward pass requires 673.84 GFLOPs and 81.39 ms, with 3.54 GB peak memory. Fast-WAM and ImageWAM take 2.92 and 1.65 times as long, respectively.</p></div></div>
+</div></section>
+<section aria-labelledby="real-title" class="real-section section" id="real-world"><div class="wrap">
+<div class="section-head" data-reveal=""><div><p class="section-kicker">ARX5 · Dual-arm manipulation</p><h2 id="real-title">Real-robot experiments</h2></div><div class="trial-count"><strong>20</strong>evaluation trials per task</div></div>
+<figure class="paper-figure" data-content-id="figure-real" data-reveal="">
+<a aria-label="Enlarge ARX5 real-robot tasks" class="figure-open" data-figure="./paper/real_robot.png" data-title="ARX5 real-robot tasks" href="./paper/real_robot.pdf">
+<img alt="ARX5 dual-arm real-robot task examples: block insertion, cube stacking, and drawer loading." height="629" loading="lazy" src="./paper/real_robot.webp" width="1600"/><span class="expand">View figure <svg aria-hidden="true" class="icon"><use href="#i-expand"></use></svg></span></a></figure>
+<div data-reveal=""><div aria-label="real results" class="table-scroll" role="region" tabindex="0"><table class="data-table" data-paper-table="real"><caption><strong>Real-robot success rate.</strong> ARX5 dual-arm robot; 20 trials per task.</caption><thead><tr><th scope="col">Method</th><th scope="col">T1</th><th scope="col">T2</th><th scope="col">T3</th><th scope="col">Avg.</th></tr></thead><tbody><tr data-method="Motus"><th scope="row">Motus</th><td data-col="t1">0%</td><td data-col="t2">15%</td><td data-col="t3">5%</td><td data-col="average">6.7%</td></tr><tr data-method="Fast-WAM"><th scope="row">Fast-WAM</th><td data-col="t1"><u>20%</u></td><td data-col="t2">25%</td><td data-col="t3">20%</td><td data-col="average">21.7%</td></tr><tr data-method="ImageWAM"><th scope="row">ImageWAM</th><td data-col="t1">10%</td><td data-col="t2">20%</td><td data-col="t3">20%</td><td data-col="average">16.7%</td></tr><tr data-method="LingBot-VA"><th scope="row">LingBot-VA</th><td data-col="t1">10%</td><td data-col="t2"><u>35%</u></td><td data-col="t3"><u>25%</u></td><td data-col="average"><u>23.3%</u></td></tr><tr class="ours" data-method="M-WAM (ours)"><th scope="row">M-WAM (ours)</th><td data-col="t1"><strong>40%</strong></td><td data-col="t2"><strong>55%</strong></td><td data-col="t3"><strong>45%</strong></td><td data-col="average"><strong>46.7%</strong></td></tr></tbody></table></div><div class="real-note"><div class="detail-note" data-content-id="real_setup"><p>The ARX5 tasks are block insertion (T1), cube stacking (T2), and drawer loading (T3), each with 200 training demonstrations and 20 evaluation trials under randomized initial object placements.</p></div><div class="detail-note" data-content-id="real_motion_supervision"><p>We construct real-robot 3D motion supervision from depth and point trajectories estimated using VGGT-Ω and SpatialTrackerV2.</p></div></div></div>
+</div></section>
+<section class="citation-section section" id="citation" aria-labelledby="citation-title">
+  <div class="citation-layout wrap">
+    <div class="citation-heading">
+      <h2 id="citation-title">Citation</h2>
+      <button class="citation-copy" id="copy-citation" type="button" aria-controls="bibtex" hidden>
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"></path></svg>
+        Copy BibTeX
+      </button>
+      <span class="citation-feedback" id="citation-feedback" role="status"></span>
+    </div>
+    <pre class="citation-entry" tabindex="0" aria-label="BibTeX citation"><code id="bibtex"><span class="bib-key">@misc</span>{wu2026mwam,
+<span class="bib-line">  <span class="bib-field">title</span>  = {{M-WAM}: Motion-Centric World Action Model},</span>
+<span class="bib-line">  <span class="bib-field">author</span> = {Wu, Guangyang and Zhao, Dingyi and Liu, Xiaohong and
+            Song, Xiufeng and Li, Qi and Shen, Qiuhong and
+            Li, Guangzhao and Lyu, Yueming and Zhai, Guangtao and
+            Wang, Xinchao},</span>
+<span class="bib-line">  <span class="bib-field">year</span>   = {2026},</span>
+<span class="bib-line">  <span class="bib-field">url</span>    = {https://openreview.net/forum?id=trkUmQKK4W}</span>
+}</code></pre>
+  </div>
+</section>
+</main>
+<footer class="site-footer wrap"><a class="wordmark" href="#top">M-WAM</a><p>Motion-Centric World Action Model</p><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="film-dialog-title" class="video-dialog" id="film-dialog"><div class="dialog-toolbar"><p id="film-dialog-title">Stack two bowls · forecasts and policy execution</p><div class="film-mode-buttons" role="group" aria-label="Video query density">
+      <button type="button" data-film-density="dense" aria-pressed="true">Dense flow</button>
+      <button type="button" data-film-density="sparse" aria-pressed="false">Sparse queries</button>
+    </div><label class="film-samples" hidden>Samples per point <select data-film-samples aria-label="Prediction samples per query"><option value="1">1</option><option value="100">100</option></select></label><div class="dialog-controls"><button aria-label="Close video" id="close-film" type="button">Close ×</button></div></div><video aria-label="Stacking clips with model forecasts and simulated M-WAM execution from each observation" controls id="dialog-film" playsinline preload="none">
+  <source media="(max-width: 700px)" src="./media/stack-bowls-dense-flow-mobile.mp4?v=rgb-17" type="video/mp4">
+  <source src="./media/stack-bowls-dense-flow.mp4?v=rgb-17" type="video/mp4">
+</video></dialog>
+<dialog aria-labelledby="dialog-caption" class="figure-dialog" id="figure-dialog"><div class="dialog-toolbar"><p id="dialog-caption">Paper figure</p><div class="dialog-controls"><button aria-label="Zoom out" id="figure-zoom-out" type="button">−</button><output id="figure-zoom">100%</output><button aria-label="Zoom in" id="figure-zoom-in" type="button">+</button><button id="figure-fit" type="button">Fit</button><a href="./paper/intro.pdf" id="dialog-pdf" rel="noopener noreferrer" target="_blank">PDF ↗</a><button aria-label="Close figure" id="close-figure" type="button">Close ×</button></div></div><div aria-label="Zoomable figure. Use plus and minus to zoom, arrow keys to pan, and zero to fit." class="image-viewport" id="image-viewport" tabindex="0"><img alt="" id="dialog-image"/><p class="zoom-hint">Scroll or pinch to zoom · drag to pan · double-click to enlarge</p></div></dialog>
+<noscript><style>[role="tabpanel"][hidden]{display:block!important;margin-top:28px}#hero-toggle{display:none}</style></noscript>
+</body>
+</html>
+
