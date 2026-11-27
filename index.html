@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="./tables.css?v=1">
 <link rel="stylesheet" href="./citation.css?v=1">
 <script defer src="./citation.js?v=1"></script>
-<link rel="stylesheet" href="./opening/opening.css?v=review-8">
-<script defer src="./opening/opening.js?v=handover-6"></script>
+<link rel="stylesheet" href="./opening/opening.css?v=handover-studio">
+<script defer src="./opening/opening.js?v=handover-studio"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -49,9 +49,11 @@
   <div class="opening-stage" id="opening-stage" tabindex="0" role="group" aria-label="Bilingual illustration. Move or tap to reveal the translation, or use the arrow keys.">
     <div class="opening-sheet opening-light">
       <div class="opening-grid">
-        <img class="opening-art" src="./opening/flow-dense-1-light.webp" alt="RoboTwin block handover. Dense motion from one M-WAM sample on both arms, the block and the target pad. Four pink dashed paths show measured execution." width="1000" height="649" fetchpriority="high" draggable="false">
+        <figure class="opening-figure">
+          <img class="opening-art" src="./opening/handover-studio-light.webp" alt="Two RoboTwin grippers handing over a block. Solid paths show the model forecast and pink dashes trace the recorded motion." width="1062" height="672" fetchpriority="high" draggable="false">
+          <figcaption><span class="opening-case">RoboTwin · Block handover</span><span class="opening-key forecast">Predicted</span><span class="opening-key executed">Executed</span></figcaption>
+        </figure>
         <div class="opening-copy">
-          <p class="opening-kicker">RoboTwin · Block handover<br>Solid · predicted &nbsp; / &nbsp; Dashed · executed</p>
           <p class="opening-question"><span>When a robot moves,</span><span>where will each <em>point</em> go?</span></p>
           <p class="opening-answer">M-WAM predicts 3D motion during training and generates robot actions directly at deployment.</p>
         </div>
@@ -59,15 +61,16 @@
     </div>
     <div class="opening-sheet opening-dark" lang="zh-CN" aria-hidden="true">
       <div class="opening-grid">
-        <img class="opening-art" src="./opening/flow-dense-1-dark.webp" alt="RoboTwin 双臂交接方块。当前采样显示双臂、方块和目标垫的稠密预测。四条粉色虚线是同一点的仿真执行轨迹。" width="1000" height="649" draggable="false">
+        <figure class="opening-figure">
+          <img class="opening-art" src="./opening/handover-studio-dark.webp" alt="RoboTwin 的两只夹爪交接方块。实线表示模型预测，粉色虚线表示记录到的运动。" width="1062" height="672" draggable="false">
+          <figcaption><span class="opening-case">RoboTwin · 双臂交接方块</span><span class="opening-key forecast">预测</span><span class="opening-key executed">执行</span></figcaption>
+        </figure>
         <div class="opening-copy">
-          <p class="opening-kicker">RoboTwin · 双臂交接方块<br>实线 · 模型预测 &nbsp; / &nbsp; 虚线 · 仿真执行</p>
           <p class="opening-question"><span>当机器人移动时，</span><span>每一个<em>点</em>会去往何处？</span></p>
           <p class="opening-answer">M-WAM 在训练时预测三维运动，部署时直接生成机器人动作。</p>
         </div>
       </div>
     </div>
-    <span class="opening-handle" aria-hidden="true"></span>
   </div>
   <div class="opening-tools">
     <button type="button" id="opening-language" aria-pressed="false" aria-label="Show the full Chinese translation" hidden>中文 / EN</button>

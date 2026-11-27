@@ -4,29 +4,16 @@
   const opening = stage.closest('.opening');
   const light = stage.querySelector('.opening-light');
   const dark = stage.querySelector('.opening-dark');
-  const question = light.querySelector('.opening-question');
-  const artwork = light.querySelector('.opening-art');
-  const handle = stage.querySelector('.opening-handle');
   const language = document.getElementById('opening-language');
   let position;
   let activePointer = null;
 
   function draw() {
-    const bounds = stage.getBoundingClientRect();
-    let x, y;
+    opening.toggleAttribute('data-reveal', Boolean(position));
     if (position) {
-      x = position.x * bounds.width;
-      y = position.y * bounds.height;
-    } else if (window.matchMedia('(max-width: 520px)').matches) {
-      const art = artwork.getBoundingClientRect();
-      x = art.left - bounds.left + art.width * .46;
-      y = art.top - bounds.top + art.height * .46;
-    } else {
-      x = question.getBoundingClientRect().left - bounds.left - handle.offsetWidth * .265;
-      y = bounds.height * .59;
+      opening.style.setProperty('--opening-x', position.x * 100 + '%');
+      opening.style.setProperty('--opening-y', position.y * 100 + '%');
     }
-    opening.style.setProperty('--opening-x', x + 'px');
-    opening.style.setProperty('--opening-y', y + 'px');
   }
 
   function moveTo(x, y) {
@@ -61,6 +48,10 @@
       draw();
     }
   });
+  stage.addEventListener('blur', () => {
+    position = null;
+    draw();
+  });
 
   const directions = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
   stage.addEventListener('keydown', event => {
@@ -74,9 +65,7 @@
     const dir = directions[event.key];
     if (!dir) return;
     event.preventDefault();
-    const bounds = stage.getBoundingClientRect();
-    const x = parseFloat(opening.style.getPropertyValue('--opening-x')) / bounds.width;
-    const y = parseFloat(opening.style.getPropertyValue('--opening-y')) / bounds.height;
+    const {x, y} = position || {x: .5, y: .5};
     moveTo(x + dir[0] * .05, y + dir[1] * .08);
   });
 
@@ -91,9 +80,6 @@
     draw();
   });
 
-  opening.dataset.active = '';
   language.hidden = false;
   draw();
-  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(stage);
-  else window.addEventListener('resize', draw);
 })();
