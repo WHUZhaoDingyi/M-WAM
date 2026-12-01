@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="./tables.css?v=1">
 <link rel="stylesheet" href="./citation.css?v=1">
 <script defer src="./citation.js?v=1"></script>
-<link rel="stylesheet" href="./opening/opening.css?v=handover-studio">
-<script defer src="./opening/opening.js?v=handover-studio"></script>
+<link rel="stylesheet" href="./opening/opening.css?v=point-ensemble-1">
+<script defer src="./opening/opening.js?v=point-ensemble-1"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -50,8 +50,15 @@
     <div class="opening-sheet opening-light">
       <div class="opening-grid">
         <figure class="opening-figure">
-          <img class="opening-art" src="./opening/handover-studio-light.webp" alt="Two RoboTwin grippers handing over a block. Solid paths show the model forecast and pink dashes trace the recorded motion." width="1062" height="672" fetchpriority="high" draggable="false">
-          <figcaption><span class="opening-case">RoboTwin · Block handover</span><span class="opening-key forecast">Predicted</span><span class="opening-key executed">Executed</span></figcaption>
+          <img class="opening-art" src="./opening/bowls-ensemble-light.webp" alt="One point on the gripper housing in RoboTwin bowl stacking. The 100 solid paths are independent forecasts from the same observation and starting point. Pink dashes follow the same point during policy execution. The inset magnifies the endpoints." width="1062" height="672" fetchpriority="high" draggable="false">
+          <figcaption>
+            <span class="opening-case">RoboTwin · Stack bowls</span>
+            <select class="opening-example" aria-label="Choose a RoboTwin example" hidden>
+              <option value="bowls" data-src="./opening/bowls-ensemble-light.webp" data-count="1 point · 100 forecasts" data-alt="One point on the gripper housing in RoboTwin bowl stacking. The 100 solid paths are independent forecasts from the same observation and starting point. Pink dashes follow the same point during policy execution. The inset magnifies the endpoints.">RoboTwin · Stack bowls</option>
+              <option value="handover" data-src="./opening/handover-ensemble-light.webp" data-count="1 point · 5 forecasts" data-alt="Five model forecasts for the same receiving fingertip from one observation. The pink dashes show its recorded motion.">RoboTwin · Block handover</option>
+            </select>
+            <span class="opening-key forecast">1 point · 100 forecasts</span><span class="opening-key executed">Executed</span>
+          </figcaption>
         </figure>
         <div class="opening-copy">
           <p class="opening-question"><span>When a robot moves,</span><span>where will each <em>point</em> go?</span></p>
@@ -62,8 +69,15 @@
     <div class="opening-sheet opening-dark" lang="zh-CN" aria-hidden="true">
       <div class="opening-grid">
         <figure class="opening-figure">
-          <img class="opening-art" src="./opening/handover-studio-dark.webp" alt="RoboTwin 的两只夹爪交接方块。实线表示模型预测，粉色虚线表示记录到的运动。" width="1062" height="672" draggable="false">
-          <figcaption><span class="opening-case">RoboTwin · 双臂交接方块</span><span class="opening-key forecast">预测</span><span class="opening-key executed">执行</span></figcaption>
+          <img class="opening-art" src="./opening/bowls-ensemble-dark.webp" alt="固定 RoboTwin 叠碗时的一帧观测，100 条实线从夹爪外壳上的同一个点出发。粉色虚线记录策略执行时该点的运动，局部放大图展示轨迹末端的差异。" width="1062" height="672" draggable="false">
+          <figcaption>
+            <span class="opening-case">RoboTwin · 叠碗</span>
+            <select class="opening-example" aria-label="选择 RoboTwin 案例" hidden>
+              <option value="bowls" data-src="./opening/bowls-ensemble-dark.webp" data-count="1 个点 · 100 次预测" data-alt="固定 RoboTwin 叠碗时的一帧观测，100 条实线从夹爪外壳上的同一个点出发。粉色虚线记录策略执行时该点的运动，局部放大图展示轨迹末端的差异。">RoboTwin · 叠碗</option>
+              <option value="handover" data-src="./opening/handover-ensemble-dark.webp" data-count="1 个点 · 5 次预测" data-alt="固定观测中的一个接收端指尖点。五条预测轨迹和对应的粉色执行虚线从同一点出发。">RoboTwin · 双臂交接方块</option>
+            </select>
+            <span class="opening-key forecast">1 个点 · 100 次预测</span><span class="opening-key executed">执行</span>
+          </figcaption>
         </figure>
         <div class="opening-copy">
           <p class="opening-question"><span>当机器人移动时，</span><span>每一个<em>点</em>会去往何处？</span></p>
