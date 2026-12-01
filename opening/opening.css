@@ -83,10 +83,10 @@
 .opening-example:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .opening-key { display: inline-flex; align-items: center; gap: 5px; }
 .opening-key::before { content: ""; width: 17px; border-top: 2px solid #217d81; }
-.opening-key.executed::before { border-top: 2px dashed #b43974; }
+.opening-key.executed::before { border-top: 2px dashed #ab728d; }
 .opening-dark figcaption { border-color: #74454b; color: #edcfb8; }
 .opening-dark .opening-key.forecast::before { border-color: #79d9d0; }
-.opening-dark .opening-key.executed::before { border-color: #ff9ec7; }
+.opening-dark .opening-key.executed::before { border-color: #df9cbb; }
 .opening-copy .opening-question {
   margin: 0;
   font: 400 clamp(37px, 4.05vw, 60px)/1.08 var(--serif);
