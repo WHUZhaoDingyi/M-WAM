@@ -10,7 +10,10 @@
       citation.classList.remove('selectable-format');
       feedback.textContent = 'Copied.';
     } catch {
+      const details = citation.closest('details');
+      if (details) details.open = true;
       citation.classList.add('selectable-format');
+      citation.closest('pre').focus();
       const range = document.createRange();
       range.selectNodeContents(citation);
       const selection = window.getSelection();

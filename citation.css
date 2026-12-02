@@ -27,6 +27,19 @@
   font: 13px/1.5 var(--sans);
 }
 .citation-feedback:empty { display: none; }
+.citation-reference {
+  margin: 0;
+  font: 17px/1.55 var(--sans);
+}
+.citation-details > summary {
+  width: fit-content;
+  margin-top: 6px;
+  padding-block: 8px;
+  color: var(--accent);
+  font: 600 14px/1.4 var(--sans);
+  cursor: pointer;
+}
+.citation-details > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .citation-entry {
   margin: 0;
   padding: clamp(16px, 2.3vw, 32px);
